@@ -4,8 +4,8 @@
 
 Vadra connects Noir Wallet's Shield account to NEAR Intents 1Click. A payer can fund a BNB Chain address with USDT or open an exact-USDT payment link created by someone else. An optional second payment supplies native BNB for gas. Every payment has a public, read-only receipt that reconstructs its Zcash, 1Click, and BNB Chain legs.
 
-Live release candidate: **https://vadra.pages.dev/**  
-Track: **Shielded Labs × NoirWallet — Bringing ZEC to BNB Chain**  
+Live application: **https://vadra.velkan.xyz/**
+Track: **Shielded Labs × NoirWallet — Bringing ZEC to BNB Chain**
 Repository licence: **MIT**
 
 > Vadra is experimental hackathon software. It uses mainnet assets. Review the recipient and every Noir approval carefully, start small, and read the privacy boundary below. Vadra does not provide end-to-end privacy.
@@ -37,10 +37,10 @@ No private key, seed, or secret is available to the app. Noir signs; Vadra only 
 
 The product displays this exact boundary before and after payment and on receipts:
 
-**STAYS HIDDEN**  
+**STAYS HIDDEN**
 Which Zcash address paid. Your payment comes from your shielded balance, and refunds go back there.
 
-**STAYS PUBLIC**  
+**STAYS PUBLIC**
 The amount and time on both chains, the BSC recipient, and that NEAR Intents paid it. Amount and timing can link the two sides; round amounts help.
 
 Vadra has **no backend, accounts, database, analytics, or payment-state persistence**. Only the explicit light/dark theme preference is stored locally. Payment links and receipts reconstruct state from URLs and public services.
@@ -125,7 +125,25 @@ pnpm build
 pnpm dlx wrangler pages deploy dist --project-name vadra --branch main --commit-dirty=true
 ```
 
-`public/_redirects` provides SPA route fallback. `public/_headers` sets the Content Security Policy and related response headers. The custom `vadrafinance` domain is planned; the current release candidate uses `vadra.pages.dev`.
+`public/_redirects` provides SPA route fallback. `public/_headers` sets the Content Security Policy and related response headers. Production is deployed at **https://vadra.velkan.xyz/**; `vadra.pages.dev` remains the Cloudflare Pages alias.
+
+## Mainnet evidence
+
+All payment transactions were authorized and sent by the builder. Chain reads independently verified the funding and payout amounts.
+
+| Run | Purpose | Zcash transaction | Result |
+|---|---|---|---|
+| Prototype run 1 · 2026-12-17 | Initial crossing | [`38b18180…cfb0`](https://blockchair.com/zcash/transaction/38b18180c351eac0dc5e0f111db5eae1b876dbdcd9f3a87821107a32f971cfb0) · 0 transparent inputs | 1Click SUCCESS; BSC [`0xc1c8bea8…0372c`](https://bscscan.com/tx/0xc1c8bea82f5137e5912f82e093228d9b87de221dcd27ccac307ad87eaff0372c) · **6.589738 USDT** |
+| Prototype run 2 · 2026-12-17 | Deliberate underpayment refund | Refund [`9009a417…4d43`](https://blockchair.com/zcash/transaction/9009a4174b6dd29f0e392d81ee038f37d90491eb114951183800e6dc9a024d43) | **0.00475 ZEC received shielded**; 1Click reported 0.00468 |
+| T04 · 2026-12-19 | Application self-payment | [`e880e8b8…d8c4f`](https://blockchair.com/zcash/transaction/e880e8b85886521214cca2e3953c5f6262d2becc906f6a5270b0429e2cdd8c4f) · 0 transparent inputs | BSC [`0x7f5ba793…3cc6`](https://bscscan.com/tx/0x7f5ba793c280b445a588729cc0c327995ce1e95acf40b5c860e942e5a4393cc6) · **6.621052116173114126 USDT** |
+| T05 · 2026-12-19 | Application underpayment/refund | Funding [`7630fbf2…71ea06`](https://blockchair.com/zcash/transaction/7630fbf2e9e678d83d96d0ebe5d8057ae303621ab35b988d2eec88486071ea06); refund [`adeff45e…2a9005`](https://blockchair.com/zcash/transaction/adeff45e384d12c5b8e5c24d2bd933bcf2d1df8cf4fbf55e75b139d5192a9005) | **0.00475 ZEC refunded to Noir**, verified on chain |
+| T08 main · 2026-12-21 | Self-payment with gas | [`416f60bb…242b8`](https://blockchair.com/zcash/transaction/416f60bb003ab721de1531e41ebf0f717ed31b346cb172e5a758d22c758242b8) · 0 transparent inputs | BSC [`0xe8c25b9e…f30a`](https://bscscan.com/tx/0xe8c25b9e05660714fe4e2c657345d5b74453e18b0637fdc0b883a9701e76f30a) · **6.424162884741185706 USDT** |
+| T08 gas · 2026-12-21 | Independent BNB gas leg | [`04eb062b…15119`](https://blockchair.com/zcash/transaction/04eb062bab0edadc90419682107d7c10ff0eec8903f3df90390ceb5b3dc15119) · 0 transparent inputs | BSC [`0xc6f89b0d…1e41`](https://bscscan.com/tx/0xc6f89b0d34e7e63d2ab6c8274c96ae1b6cfc2cf7e5d3ef065c489cbd88a01e41) · **0.002877737983579084 BNB** |
+| T09 · 2026-12-21 | Exact-output pay link | [`73c64fe9…9747`](https://blockchair.com/zcash/transaction/73c64fe9b0609cd3025ee7bfe18495df70c8863da05faca04ccdc88a85a39747) · 0 transparent inputs | BSC [`0x88cdef68…0885`](https://bscscan.com/tx/0x88cdef68952aa9e0eee003bc73b2f7dd3c47fa2b6e88c2a171bc1047c2d50885) · **exactly 5 USDT** |
+
+Public application receipts: [T04](https://vadra.velkan.xyz/r?d=t1XB3Y1H2bxYj6uNCLCz3rXhDo6eC6pa2sV), [T05 refund](https://vadra.velkan.xyz/r?d=t1ScVjEho5QcFpMJtDnZ48ZS7KbKxsEoYpL&z=7630fbf2e9e678d83d96d0ebe5d8057ae303621ab35b988d2eec88486071ea06&refund=adeff45e384d12c5b8e5c24d2bd933bcf2d1df8cf4fbf55e75b139d5192a9005), [T08 main + gas](https://vadra.velkan.xyz/r?d=t1X4oRfTYqLCxhCoYtXdWVXF4S7HY3LqyTC&z=416f60bb003ab721de1531e41ebf0f717ed31b346cb172e5a758d22c758242b8&g=t1bQCJN1e9VJH8p9Pe4EM46bau3M8KLrKAy&gz=04eb062bab0edadc90419682107d7c10ff0eec8903f3df90390ceb5b3dc15119), and [T09 exact 5 USDT](https://vadra.velkan.xyz/r?d=t1ZipyybPBEgDyEtXftsAcpzuKbJRwb7DQB&z=73c64fe9b0609cd3025ee7bfe18495df70c8863da05faca04ccdc88a85a39747).
+
+All ten acceptance criteria passed for the production release.
 
 ## Architecture
 
