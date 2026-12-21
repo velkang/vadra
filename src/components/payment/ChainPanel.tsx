@@ -16,18 +16,21 @@ export function ChainPanel({
   children,
 }: ChainPanelProps) {
   return (
-    <section className="flex min-w-0 flex-col rounded border border-line bg-surface p-6 sm:p-7">
-      <p className="text-xs font-bold tracking-widest text-muted uppercase">
-        {eyebrow}
-      </p>
-      <h2 className="mt-2 text-lg font-medium">{title}</h2>
-      <p className="mt-8 font-display text-6xl leading-none break-words">
+    <section className="panel-shadow flex min-w-0 flex-1 flex-col rounded-2xl border border-line/80 bg-surface p-5 sm:p-7">
+      <div className="flex items-center justify-between gap-4">
+        <p className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase">
+          {eyebrow}
+        </p>
+        <span aria-hidden="true" className="h-px w-8 bg-line" />
+      </div>
+      <h2 className="mt-3 text-base font-medium text-muted">{title}</h2>
+      <p className="mt-6 font-display text-5xl leading-none tracking-tight break-words tabular-nums sm:mt-8 sm:text-6xl">
         {amount}{' '}
         {unit ? (
           <span className="font-display text-2xl text-muted italic">{unit}</span>
         ) : null}
       </p>
-      <div className="mt-8 space-y-4 text-base leading-relaxed">{children}</div>
+      <div className="mt-7 space-y-4 border-t border-line/80 pt-6 text-base leading-relaxed sm:mt-8">{children}</div>
     </section>
   )
 }

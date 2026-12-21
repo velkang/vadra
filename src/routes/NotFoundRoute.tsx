@@ -12,7 +12,7 @@ export function NotFoundRoute() {
       </p>
       <Link
         to="/"
-        className="mt-8 inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-bold text-paper hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="button-primary mt-8"
       >
         Go home
       </Link>

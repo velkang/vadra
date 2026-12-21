@@ -20,7 +20,7 @@ export function PaymentTrackingDetails({
   const refundOwner = receipt ? 'shielded balance' : 'your shielded balance'
 
   return (
-    <div className={`space-y-2 text-sm ${gas ? 'rounded border border-line p-4' : ''}`}>
+    <div className={`space-y-2 text-sm ${gas ? 'rounded-xl border border-line/80 bg-surface-raised p-4' : 'border-t border-line/80 pt-4'}`}>
       <p className="font-bold">{gas ? `BNB gas ${receipt ? 'receipt' : 'tracking'}` : 'Main payment tracking'}</p>
       {gas && !receipt ? <p>Second payment: 0.002 ZEC → BNB</p> : null}
       {payment.depositAddress ? <p className="break-all text-muted">{depositLabel}: {payment.depositAddress}</p> : null}

@@ -1,7 +1,6 @@
 import { useWallet } from '../../wallet/wallet-context'
 
-const actionClass =
-  'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-ink px-5 text-sm font-bold text-paper transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent active:opacity-75 disabled:cursor-wait disabled:opacity-60'
+const actionClass = 'button-primary'
 
 export function WalletPanel() {
   const { state, connect, detect } = useWallet()

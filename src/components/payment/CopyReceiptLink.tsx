@@ -17,7 +17,7 @@ export function CopyReceiptLink({ url }: { url: string }) {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-line px-5 text-sm font-bold"
+        className="button-secondary"
       >
         Copy receipt link
       </button>

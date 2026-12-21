@@ -13,7 +13,7 @@ import { PaymentLayout } from './PaymentLayout'
 import { PaymentTrackingDetails } from './PaymentTrackingDetails'
 import { CopyReceiptLink } from './CopyReceiptLink'
 
-const actionClass = 'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-ink px-5 text-sm font-bold text-paper transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent active:opacity-75 disabled:cursor-wait disabled:opacity-60'
+const actionClass = 'button-primary'
 
 interface LinkPaymentPanelProps {
   details: PayLinkDetails
@@ -127,7 +127,7 @@ export function LinkPaymentPanel({ details, quoteFetcher = getDryQuote, paymentS
                 checked={gasEnabled}
                 disabled={paymentActive || starting}
                 onChange={(event) => { invalidateQuote(); setGasEnabled(event.target.checked) }}
-                className="mt-1 size-4"
+                className="mt-1 size-4 accent-accent"
               />
               <span>Include 0.002 ZEC for BNB gas at the recipient. This requires a second Noir approval.</span>
             </label>
@@ -144,13 +144,13 @@ export function LinkPaymentPanel({ details, quoteFetcher = getDryQuote, paymentS
             </button>
             {error ? <p className="text-sm text-error" role="alert">{error}</p> : null}
             {quote ? (
-              <dl className="space-y-2 rounded border border-line bg-paper p-4 text-sm">
-                <div className="flex justify-between gap-3"><dt className="text-muted">You pay</dt><dd>{quote.quote.amountInFormatted} ZEC</dd></div>
-                <div className="flex justify-between gap-3"><dt className="text-muted">They receive, exactly</dt><dd>{details.amount} USDT</dd></div>
-                <div className="flex justify-between gap-3"><dt className="text-muted">Withdraw fee</dt><dd>{formatBaseUnits(quote.quote.withdrawFee, 18)} USDT</dd></div>
-                <div className="flex justify-between gap-3"><dt className="text-muted">Refund fee</dt><dd>{formatBaseUnits(quote.quote.refundFee, 8)} ZEC</dd></div>
-                <div className="flex justify-between gap-3"><dt className="text-muted">Estimated time</dt><dd>About {Math.max(1, Math.ceil(quote.quote.timeEstimate / 60))} min</dd></div>
-                {gasEnabled && gasQuote ? <div className="flex justify-between gap-3"><dt className="text-muted">Gas leg</dt><dd>{gasQuote.quote.amountInFormatted} ZEC → {gasQuote.quote.amountOutFormatted} BNB</dd></div> : null}
+              <dl className="divide-y divide-line border-y border-line py-1 text-sm">
+                <div className="flex justify-between gap-3 py-2"><dt className="text-muted">You pay</dt><dd>{quote.quote.amountInFormatted} ZEC</dd></div>
+                <div className="flex justify-between gap-3 py-2"><dt className="text-muted">They receive, exactly</dt><dd>{details.amount} USDT</dd></div>
+                <div className="flex justify-between gap-3 py-2"><dt className="text-muted">Withdraw fee</dt><dd>{formatBaseUnits(quote.quote.withdrawFee, 18)} USDT</dd></div>
+                <div className="flex justify-between gap-3 py-2"><dt className="text-muted">Refund fee</dt><dd>{formatBaseUnits(quote.quote.refundFee, 8)} ZEC</dd></div>
+                <div className="flex justify-between gap-3 py-2"><dt className="text-muted">Estimated time</dt><dd>About {Math.max(1, Math.ceil(quote.quote.timeEstimate / 60))} min</dd></div>
+                {gasEnabled && gasQuote ? <div className="flex justify-between gap-3 py-2"><dt className="text-muted">Gas leg</dt><dd>{gasQuote.quote.amountInFormatted} ZEC → {gasQuote.quote.amountOutFormatted} BNB</dd></div> : null}
               </dl>
             ) : null}
             {gasQuoteError ? <p className="text-sm text-pending" role="alert">{gasQuoteError} Untick gas to continue without it.</p> : null}
@@ -176,8 +176,8 @@ export function LinkPaymentPanel({ details, quoteFetcher = getDryQuote, paymentS
         }
       />
       {confirming ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-ink/50 p-4" role="presentation">
-          <section role="dialog" aria-modal="true" aria-labelledby="confirm-link-payment-title" className="w-full max-w-lg rounded border border-line bg-surface p-6 text-ink shadow-xl">
+        <div className="fixed inset-0 z-50 grid place-items-center bg-ink/55 p-4 backdrop-blur-sm" role="presentation">
+          <section role="dialog" aria-modal="true" aria-labelledby="confirm-link-payment-title" className="panel-shadow max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface p-6 text-ink sm:p-7">
             <h2 id="confirm-link-payment-title" className="font-display text-3xl">Confirm this payment</h2>
             <dl className="mt-5 space-y-3 text-sm">
               <div><dt className="font-bold">They receive, exactly</dt><dd>{details.amount} USDT</dd></div>
@@ -190,7 +190,7 @@ export function LinkPaymentPanel({ details, quoteFetcher = getDryQuote, paymentS
             <p className="mt-5 text-sm text-muted">Vadra will request fresh live quotes, then Noir will ask you to approve each exact Zcash payment. Nothing is sent before that approval.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button type="button" className={actionClass} onClick={confirmPayment} autoFocus>Get live quote and continue</button>
-              <button type="button" className="min-h-11 cursor-pointer rounded-full border border-line px-5 text-sm font-bold" onClick={() => setConfirming(false)}>Cancel</button>
+              <button type="button" className="button-secondary" onClick={() => setConfirming(false)}>Cancel</button>
             </div>
           </section>
         </div>

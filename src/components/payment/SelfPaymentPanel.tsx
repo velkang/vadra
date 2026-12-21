@@ -16,10 +16,8 @@ import { PaymentLayout } from './PaymentLayout'
 import { PaymentTrackingDetails } from './PaymentTrackingDetails'
 
 const PRESETS = ['0.01', '0.05', '0.1', '0.25']
-const inputClass =
-  'w-full rounded border border-line bg-paper px-3 py-2 font-mono text-sm text-ink outline-none focus:border-accent disabled:opacity-60'
-const actionClass =
-  'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-ink px-5 text-sm font-bold text-paper transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent active:opacity-75 disabled:cursor-wait disabled:opacity-60'
+const inputClass = 'form-input font-mono text-sm'
+const actionClass = 'button-primary'
 
 interface SelfPaymentPanelProps {
   quoteFetcher?: typeof getDryQuote
@@ -174,7 +172,7 @@ export function SelfPaymentPanel({
                   type="button"
                   aria-pressed={!custom && amount === preset}
                   onClick={() => selectAmount(preset)}
-                  className="min-h-10 cursor-pointer rounded-full border border-line px-3 text-sm font-bold aria-pressed:bg-ink aria-pressed:text-paper"
+                  className="button-secondary min-h-11 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
                 >
                   {preset} ZEC
                 </button>
@@ -183,7 +181,7 @@ export function SelfPaymentPanel({
                 type="button"
                 aria-pressed={custom}
                 onClick={() => selectAmount('', true)}
-                className="min-h-10 cursor-pointer rounded-full border border-line px-3 text-sm font-bold aria-pressed:bg-ink aria-pressed:text-paper"
+                className="button-secondary min-h-11 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
               >
                 Custom
               </button>
@@ -222,7 +220,7 @@ export function SelfPaymentPanel({
                 invalidateQuote()
                 setGasEnabled(event.target.checked)
               }}
-              className="mt-1 size-4"
+              className="mt-1 size-4 accent-accent"
             />
             <span>Include 0.002 ZEC for BNB gas at the same recipient. This requires a second Noir approval.</span>
           </label>
@@ -262,13 +260,13 @@ export function SelfPaymentPanel({
           </button>
           {error ? <p className="text-sm text-error" role="alert">{error}</p> : null}
           {quote ? (
-            <dl className="space-y-2 rounded border border-line bg-paper p-4 text-sm">
-              <div className="flex justify-between gap-3"><dt className="text-muted">You pay</dt><dd>{quote.quote.amountInFormatted} ZEC</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-muted">They receive</dt><dd>{quote.quote.amountOutFormatted} USDT</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-muted">Withdraw fee</dt><dd>{formatBaseUnits(quote.quote.withdrawFee, 18)} USDT</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-muted">Refund fee</dt><dd>{formatBaseUnits(quote.quote.refundFee, 8)} ZEC</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-muted">Estimated time</dt><dd>About {Math.max(1, Math.ceil(quote.quote.timeEstimate / 60))} min</dd></div>
-              {gasEnabled && gasQuote ? <div className="flex justify-between gap-3"><dt className="text-muted">Gas leg</dt><dd>{gasQuote.quote.amountInFormatted} ZEC → {gasQuote.quote.amountOutFormatted} BNB</dd></div> : null}
+            <dl className="divide-y divide-line border-y border-line py-1 text-sm">
+              <div className="flex justify-between gap-3 py-2"><dt className="text-muted">You pay</dt><dd>{quote.quote.amountInFormatted} ZEC</dd></div>
+              <div className="flex justify-between gap-3 py-2"><dt className="text-muted">They receive</dt><dd>{quote.quote.amountOutFormatted} USDT</dd></div>
+              <div className="flex justify-between gap-3 py-2"><dt className="text-muted">Withdraw fee</dt><dd>{formatBaseUnits(quote.quote.withdrawFee, 18)} USDT</dd></div>
+              <div className="flex justify-between gap-3 py-2"><dt className="text-muted">Refund fee</dt><dd>{formatBaseUnits(quote.quote.refundFee, 8)} ZEC</dd></div>
+              <div className="flex justify-between gap-3 py-2"><dt className="text-muted">Estimated time</dt><dd>About {Math.max(1, Math.ceil(quote.quote.timeEstimate / 60))} min</dd></div>
+              {gasEnabled && gasQuote ? <div className="flex justify-between gap-3 py-2"><dt className="text-muted">Gas leg</dt><dd>{gasQuote.quote.amountInFormatted} ZEC → {gasQuote.quote.amountOutFormatted} BNB</dd></div> : null}
             </dl>
           ) : null}
           {gasEnabled && gasQuoteError ? <p className="text-sm text-pending" role="alert">{gasQuoteError} You can proceed without gas by unticking the gas option.</p> : null}
@@ -298,8 +296,8 @@ export function SelfPaymentPanel({
       }
     />
     {confirming ? (
-      <div className="fixed inset-0 z-50 grid place-items-center bg-ink/50 p-4" role="presentation">
-        <section role="dialog" aria-modal="true" aria-labelledby="confirm-payment-title" className="w-full max-w-lg rounded border border-line bg-surface p-6 text-ink shadow-xl">
+      <div className="fixed inset-0 z-50 grid place-items-center bg-ink/55 p-4 backdrop-blur-sm" role="presentation">
+        <section role="dialog" aria-modal="true" aria-labelledby="confirm-payment-title" className="panel-shadow max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface p-6 text-ink sm:p-7">
           <h2 id="confirm-payment-title" className="font-display text-3xl">Confirm this payment</h2>
           <dl className="mt-5 space-y-3 text-sm">
             <div><dt className="font-bold">Amount</dt><dd>{parsedAmount.ok ? parsedAmount.value : amount} ZEC from your Shield balance</dd></div>
@@ -310,7 +308,7 @@ export function SelfPaymentPanel({
           <p className="mt-5 text-sm text-muted">Vadra will request fresh live quotes, then Noir will ask you to approve each exact Zcash payment. Nothing is sent before that approval.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button type="button" className={actionClass} onClick={confirmPayment} autoFocus>Get live quote and continue</button>
-            <button type="button" className="min-h-11 cursor-pointer rounded-full border border-line px-5 text-sm font-bold" onClick={() => setConfirming(false)}>Cancel</button>
+            <button type="button" className="button-secondary" onClick={() => setConfirming(false)}>Cancel</button>
           </div>
         </section>
       </div>

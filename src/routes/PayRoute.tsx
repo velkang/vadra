@@ -15,21 +15,21 @@ export function PayRoute({ quoteFetcher, paymentServices, gasServices }: {
 
   return (
     <div>
-      <div className="mb-8 max-w-2xl">
-        <p className="text-xs font-bold tracking-widest text-muted uppercase">Pay a link</p>
-        <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Pay from your shielded balance.</h1>
-        <p className="mt-4 text-base leading-relaxed text-muted">
+      <div className="mb-8 max-w-3xl sm:mb-10">
+        <p className="flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-accent-text uppercase before:h-px before:w-8 before:bg-accent before:content-['']">Pay a link</p>
+        <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-[-0.02em] text-balance sm:text-6xl">Pay from your shielded balance.</h1>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           Review the exact USDT amount and recipient before requesting a read-only quote.
         </p>
       </div>
       {result.ok ? (
         <LinkPaymentPanel key={search} details={result.value} quoteFetcher={quoteFetcher} paymentServices={paymentServices} gasServices={gasServices} />
       ) : (
-        <section className="max-w-2xl rounded border border-error bg-surface-raised p-5" role="alert">
+        <section className="max-w-2xl rounded-2xl border border-error bg-surface p-6" role="alert">
           <h2 className="font-display text-2xl">This payment link is invalid.</h2>
           <p className="mt-3 text-sm text-error">{result.error}</p>
           <p className="mt-3 text-sm text-muted">No wallet connection or payment has been started.</p>
-          <Link to="/request" className="mt-5 inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-bold text-paper">Create a payment link</Link>
+          <Link to="/request" className="button-primary mt-5">Create a payment link</Link>
         </section>
       )}
     </div>

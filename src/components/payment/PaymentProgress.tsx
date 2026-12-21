@@ -21,10 +21,10 @@ export function PaymentProgress({ payment, payoutUnit = 'USDT' }: { payment?: Pa
   return (
     <section
       aria-label="Payment progress"
-      className="flex min-w-0 flex-row items-stretch justify-center gap-3 rounded bg-accent p-4 text-on-accent lg:flex-col lg:justify-between lg:p-5"
+      className="flex min-w-0 flex-row items-stretch justify-center gap-3 rounded-2xl bg-accent p-4 text-on-accent shadow-lg lg:flex-col lg:justify-between lg:p-5"
     >
       <p className="sr-only">Payment stages</p>
-      <ol className="flex w-full flex-row items-center justify-around gap-2 lg:flex-col lg:items-stretch lg:justify-center lg:gap-8">
+      <ol className="relative flex w-full flex-row items-start justify-around gap-2 before:absolute before:top-5 before:right-[16%] before:left-[16%] before:h-px before:bg-on-accent/25 before:content-[''] lg:flex-col lg:items-stretch lg:justify-center lg:gap-9 lg:before:top-[12%] lg:before:bottom-[12%] lg:before:left-5 lg:before:h-auto lg:before:w-px">
         {stages.map((stage, index) => (
           <ProgressStep
             key={stage}

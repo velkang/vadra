@@ -26,7 +26,7 @@ export function PaymentLayout({
   gasPayment,
 }: PaymentLayoutProps) {
   return (
-    <div className="grid min-w-0 items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_220px_minmax(0,1fr)]">
+    <div className="grid min-w-0 items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_190px_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_220px_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-4">
         <ChainPanel
           eyebrow="Your side · Zcash"

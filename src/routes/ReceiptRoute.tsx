@@ -51,15 +51,15 @@ function ReceiptRouteContent({ receiptServices: serviceOverrides, gasReceiptServ
 
   return (
     <div>
-      <div className="mb-8 max-w-2xl">
-        <p className="text-xs font-bold tracking-widest text-muted uppercase">Receipt</p>
-        <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">A verifiable payment record.</h1>
-        <p className="mt-4 text-base leading-relaxed text-muted">
+      <div className="mb-8 max-w-3xl sm:mb-10">
+        <p className="flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-accent-text uppercase before:h-px before:w-8 before:bg-accent before:content-['']">Receipt</p>
+        <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-[-0.02em] text-balance sm:text-6xl">A verifiable payment record.</h1>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           Read-only reconstruction from 1Click and public chain data. No wallet connection or approval is needed.
         </p>
       </div>
       {query.error ? (
-        <p role="alert" className="rounded border border-error bg-surface p-4 text-error">{query.error}</p>
+        <p role="alert" className="rounded-xl border border-error bg-surface p-4 text-error">{query.error}</p>
       ) : (
         <>
           <div className="mb-4"><CopyReceiptLink url={window.location.href} /></div>

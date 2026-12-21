@@ -2,8 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { buildPayLink, validatePayLinkDetails } from '../payments/payLink'
 
-const inputClass = 'mt-1 w-full rounded border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-accent'
-const actionClass = 'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-ink px-5 text-sm font-bold text-paper transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent active:opacity-75'
+const inputClass = 'form-input mt-2 text-sm'
+const actionClass = 'button-primary'
 
 export function RequestRoute() {
   const [recipient, setRecipient] = useState('')
@@ -42,12 +42,12 @@ export function RequestRoute() {
 
   return (
     <section className="max-w-3xl">
-      <p className="text-xs font-bold tracking-widest text-muted uppercase">Request</p>
-      <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Request an exact USDT payment.</h1>
-      <p className="mt-5 text-base leading-relaxed text-muted">
+      <p className="flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-accent-text uppercase before:h-px before:w-8 before:bg-accent before:content-['']">Request</p>
+      <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-[-0.02em] text-balance sm:text-6xl">Request an exact USDT payment.</h1>
+      <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
         Create an unsigned payment link. The payer uses shielded ZEC; you receive exactly the requested USDT on BNB Chain.
       </p>
-      <form onSubmit={createLink} className="mt-8 grid gap-5 rounded border border-line bg-surface-raised p-5 sm:grid-cols-2">
+      <form onSubmit={createLink} className="panel-shadow mt-8 grid gap-5 rounded-2xl border border-line/80 bg-surface p-5 sm:grid-cols-2 sm:p-7">
         <label className="text-sm font-bold sm:col-span-2" htmlFor="request-recipient">
           Your BSC address
           <input
@@ -89,16 +89,17 @@ export function RequestRoute() {
         </div>
       </form>
       {link ? (
-        <section aria-labelledby="payment-link-title" className="mt-8 rounded border border-line bg-surface-raised p-5">
-          <h2 id="payment-link-title" className="font-display text-3xl">Your payment link</h2>
-          <p className="mt-3 break-all font-mono text-sm text-muted">{link}</p>
-          <div className="mt-5 flex flex-wrap items-start gap-6">
-            <div role="img" aria-label="Payment link QR code" className="rounded bg-white p-3">
+        <section aria-labelledby="payment-link-title" className="panel-shadow mt-8 rounded-2xl border border-line/80 bg-surface p-5 sm:p-7">
+          <p className="text-[11px] font-bold tracking-[0.18em] text-accent-text uppercase">Ready to share</p>
+          <h2 id="payment-link-title" className="mt-2 font-display text-3xl">Your payment link</h2>
+          <p className="mt-4 break-all rounded-xl bg-paper p-4 font-mono text-xs leading-relaxed text-muted sm:text-sm">{link}</p>
+          <div className="mt-6 flex flex-wrap items-start gap-6">
+            <div role="img" aria-label="Payment link QR code" className="rounded-xl bg-white p-3 shadow-sm">
               <QRCodeSVG value={link} size={180} level="M" marginSize={2} />
             </div>
-            <div>
+            <div className="flex min-h-48 flex-col justify-center">
               <button type="button" className={actionClass} onClick={copyLink}>Copy payment link</button>
-              <p className="mt-3 text-sm text-muted" role="status">
+              <p className="mt-3 max-w-xs text-sm text-muted" role="status">
                 {copyState === 'copied' ? 'Payment link copied.' : copyState === 'failed' ? 'Could not copy. Select the link above.' : 'Anyone with this link can view its payment details.'}
               </p>
             </div>
