@@ -224,7 +224,7 @@ export function SelfPaymentPanel({
             />
             <span>Include 0.002 ZEC for BNB gas at the same recipient. This requires a second Noir approval.</span>
           </label>
-          <p className="text-muted">Refund destination: back to your shielded balance.</p>
+          <p className="text-muted">Refund destination: back to your shielded balance. Your shielded address will be public.</p>
         </>
       }
       right={
@@ -302,7 +302,7 @@ export function SelfPaymentPanel({
           <dl className="mt-5 space-y-3 text-sm">
             <div><dt className="font-bold">Amount</dt><dd>{parsedAmount.ok ? parsedAmount.value : amount} ZEC from your Shield balance</dd></div>
             <div><dt className="font-bold">BSC recipient</dt><dd className="break-all font-mono">{recipient}</dd></div>
-            <div><dt className="font-bold">Refund destination</dt><dd>Back to your shielded balance</dd></div>
+            <div><dt className="font-bold">Refund destination</dt><dd>Back to your shielded balance. Your shielded address will be public.</dd></div>
             {gasEnabled ? <div><dt className="font-bold">Two approvals in Noir</dt><dd>First the USDT payment, then 0.002 ZEC for BNB gas after the USDT payout is verified.</dd></div> : null}
           </dl>
           <p className="mt-5 text-sm text-muted">Vadra will request fresh live quotes, then Noir will ask you to approve each exact Zcash payment. Nothing is sent before that approval.</p>

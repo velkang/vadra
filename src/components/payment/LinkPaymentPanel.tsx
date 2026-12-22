@@ -131,7 +131,7 @@ export function LinkPaymentPanel({ details, quoteFetcher = getDryQuote, paymentS
               />
               <span>Include 0.002 ZEC for BNB gas at the recipient. This requires a second Noir approval.</span>
             </label>
-            <p className="text-muted">Refund destination: back to your shielded balance.</p>
+            <p className="text-muted">Refund destination: back to your shielded balance. Your shielded address will be public.</p>
           </>
         }
         right={
@@ -184,7 +184,7 @@ export function LinkPaymentPanel({ details, quoteFetcher = getDryQuote, paymentS
               <div><dt className="font-bold">Estimated ZEC payment</dt><dd>{quote?.quote.amountInFormatted} ZEC from your Shield balance</dd></div>
               <div><dt className="font-bold">BSC recipient</dt><dd className="break-all font-mono">{details.recipient}</dd></div>
               {details.note ? <div><dt className="font-bold">Note</dt><dd className="whitespace-pre-wrap break-words">{details.note}</dd></div> : null}
-              <div><dt className="font-bold">Refund destination</dt><dd>Back to your shielded balance</dd></div>
+              <div><dt className="font-bold">Refund destination</dt><dd>Back to your shielded balance. Your shielded address will be public.</dd></div>
               {gasEnabled ? <div><dt className="font-bold">Two approvals in Noir</dt><dd>First the exact-USDT payment, then 0.002 ZEC for BNB gas after the USDT payout is verified.</dd></div> : null}
             </dl>
             <p className="mt-5 text-sm text-muted">Vadra will request fresh live quotes, then Noir will ask you to approve each exact Zcash payment. Nothing is sent before that approval.</p>

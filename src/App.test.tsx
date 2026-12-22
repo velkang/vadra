@@ -70,12 +70,12 @@ describe('payment shell', () => {
     expect(screen.getByText('BNB Chain payout')).toBeVisible()
     expect(
       screen.getByText(
-        'Which Zcash address paid. Your payment comes from your shielded balance, and refunds go back there.',
+        "Your shielded balance, and your other payments inside Zcash's shielded pool.",
       ),
     ).toBeVisible()
     expect(
       screen.getByText(
-        'The amount and time on both chains, the BSC recipient, and that NEAR Intents paid it. Amount and timing can link the two sides; round amounts help.',
+        'Your shielded Zcash address. It is published as the refund address, even if nothing is refunded, and can link your payments to each other. Also public: the amount and time on both chains, the BSC recipient, and that NEAR Intents paid it. Amount and timing can link the two sides; round amounts help.',
       ),
     ).toBeVisible()
   })

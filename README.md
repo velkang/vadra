@@ -38,20 +38,20 @@ No private key, seed, or secret is available to the app. Noir signs; Vadra only 
 The product displays this exact boundary before and after payment and on receipts:
 
 **STAYS HIDDEN**
-Which Zcash address paid. Your payment comes from your shielded balance, and refunds go back there.
+Your shielded balance, and your other payments inside Zcash's shielded pool.
 
 **STAYS PUBLIC**
-The amount and time on both chains, the BSC recipient, and that NEAR Intents paid it. Amount and timing can link the two sides; round amounts help.
+Your shielded Zcash address. It is published as the refund address, even if nothing is refunded, and can link your payments to each other. Also public: the amount and time on both chains, the BSC recipient, and that NEAR Intents paid it. Amount and timing can link the two sides; round amounts help.
 
 Vadra has **no backend, accounts, database, analytics, or payment-state persistence**. Only the explicit light/dark theme preference is stored locally. Payment links and receipts reconstruct state from URLs and public services.
 
 The browser directly contacts 1Click, Blockchair, and the public BSC RPC. **Those services see the visitor's IP address, as directly contacted web services normally do.** Cloudflare Pages serves the static application. Pay-link notes remain plain text in the link and are not sent on chain.
 
-The transparent `t1` addresses visible in tracking and receipt URLs are service-created quote deposit addresses. They are already public on Zcash and are not transparent addresses belonging to the payer.
+The transparent `t1` addresses visible in tracking and receipt URLs are service-created quote deposit addresses. They are already public on Zcash and are not transparent addresses belonging to the payer. However, anyone with a deposit address can look up the payer's shielded refund address through 1Click. It is also recorded publicly on NEAR.
 
 ## Known limits
 
-- This is not end-to-end privacy: public amounts, timing, the BSC recipient, and NEAR Intents' payout can link activity.
+- This is not end-to-end privacy. Your shielded refund address is public and is the same for every payment unless your wallet changes it. Amounts, timing, the BSC recipient, and NEAR Intents' payout can also link activity.
 - **Hinkal landing is excluded.** In the 2026-12-17 prototype, Hinkal refused to shield the 1Click payout because it “did not meet the required risk criteria.” A second, confounded test from a used wallet was also refused. Vadra therefore pays an ordinary BSC address and does not claim a privacy-pool landing.
 - 1Click can be slow or report stale/incomplete states. Vadra keeps tracking and fails closed when an explorer or chain read cannot verify a claim.
 - A deliberate underpayment test was refunded on chain while 1Click still reported `INCOMPLETE_DEPOSIT`; terminal refund handling must not rely exclusively on that status.

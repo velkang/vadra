@@ -49,8 +49,8 @@ describe('SelfPaymentPanel', () => {
     const user = userEvent.setup()
     const { quoteFetcher } = renderPanel()
     await screen.findByText('Noir connected')
-    expect(screen.getByText('Which Zcash address paid. Your payment comes from your shielded balance, and refunds go back there.')).toBeVisible()
-    expect(screen.getByText('The amount and time on both chains, the BSC recipient, and that NEAR Intents paid it. Amount and timing can link the two sides; round amounts help.')).toBeVisible()
+    expect(screen.getByText("Your shielded balance, and your other payments inside Zcash's shielded pool.")).toBeVisible()
+    expect(screen.getByText('Your shielded Zcash address. It is published as the refund address, even if nothing is refunded, and can link your payments to each other. Also public: the amount and time on both chains, the BSC recipient, and that NEAR Intents paid it. Amount and timing can link the two sides; round amounts help.')).toBeVisible()
     await enterRecipient(user)
     await user.click(screen.getByRole('button', { name: 'Get dry quote' }))
 
@@ -65,7 +65,7 @@ describe('SelfPaymentPanel', () => {
       refundType: 'ORIGIN_CHAIN',
       recipient,
     }))
-    expect(screen.getByText('Refund destination: back to your shielded balance.')).toBeVisible()
+    expect(screen.getByText('Refund destination: back to your shielded balance. Your shielded address will be public.')).toBeVisible()
     expect(screen.getByText(/Dry quote only/)).toBeVisible()
   })
 
@@ -168,12 +168,12 @@ describe('main payment flow', () => {
     await user.click(screen.getByRole('button', { name: 'Get dry quote' }))
     await user.click(await screen.findByRole('button', { name: 'Pay with Noir' }))
     expect(screen.getByRole('dialog', { name: 'Confirm this payment' })).toBeVisible()
-    expect(screen.getByText('Back to your shielded balance')).toBeVisible()
+    expect(screen.getByText('Back to your shielded balance. Your shielded address will be public.')).toBeVisible()
     await user.click(screen.getByRole('button', { name: 'Get live quote and continue' }))
 
     expect(await screen.findByText('USDT payout verified on BNB Chain ✓')).toBeVisible()
-    expect(screen.getByText('Which Zcash address paid. Your payment comes from your shielded balance, and refunds go back there.')).toBeVisible()
-    expect(screen.getByText('The amount and time on both chains, the BSC recipient, and that NEAR Intents paid it. Amount and timing can link the two sides; round amounts help.')).toBeVisible()
+    expect(screen.getByText("Your shielded balance, and your other payments inside Zcash's shielded pool.")).toBeVisible()
+    expect(screen.getByText('Your shielded Zcash address. It is published as the refund address, even if nothing is refunded, and can link your payments to each other. Also public: the amount and time on both chains, the BSC recipient, and that NEAR Intents paid it. Amount and timing can link the two sides; round amounts help.')).toBeVisible()
     expect(await screen.findByText('Paid from shielded funds ✓')).toBeVisible()
     expect(zcashReader).toHaveBeenCalledWith('fake-zcash-transaction')
     expect(wallet.sentRequests).toEqual([{ to: 't1testdepositaddress', amount: '0.01' }])

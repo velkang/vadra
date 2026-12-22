@@ -5,11 +5,11 @@ interface PrivacyBoundaryProps {
 const copy = {
   hidden: {
     title: 'Stays hidden',
-    text: 'Which Zcash address paid. Your payment comes from your shielded balance, and refunds go back there.',
+    text: "Your shielded balance, and your other payments inside Zcash's shielded pool.",
   },
   public: {
     title: 'Stays public',
-    text: 'The amount and time on both chains, the BSC recipient, and that NEAR Intents paid it. Amount and timing can link the two sides; round amounts help.',
+    text: 'Your shielded Zcash address. It is published as the refund address, even if nothing is refunded, and can link your payments to each other. Also public: the amount and time on both chains, the BSC recipient, and that NEAR Intents paid it. Amount and timing can link the two sides; round amounts help.',
   },
 }
 
